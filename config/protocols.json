@@ -1,0 +1,37 @@
+{
+  "protocols": [
+    {"mode": "standard", "name": "Стандартная разминка (волейбол)", "description": "Полная разминка перед основной тренировкой",
+     "exercises": [
+       {"name": "Бег трусцой", "instruction": "Равномерный темп, дыхание носом", "target_value": 300, "unit": "sec", "is_required": true},
+       {"name": "Махи ногами вперед-назад", "instruction": "По 10 на каждую ногу, амплитуда без рывков", "target_value": 20, "unit": "reps", "is_required": true},
+       {"name": "Выпады с поворотом корпуса", "instruction": "Колено не выходит за носок, спина прямая", "target_value": 16, "unit": "reps", "is_required": true},
+       {"name": "Приседания с собственным весом", "instruction": "Колени над стопами, темп 2 с вниз – 1 с вверх", "target_value": 20, "unit": "reps", "is_required": true},
+       {"name": "Скиппинг на месте", "instruction": "Высокое поднимание бедра, частый темп", "target_value": 60, "unit": "sec", "is_required": true},
+       {"name": "Челночный бег 9 м", "instruction": "Касание линии рукой, интенсивность 70–80 %", "target_value": 3, "unit": "reps", "is_required": true}
+     ]},
+    {"mode": "short", "name": "Сокращенная разминка (волейбол)", "description": "Разминка при допуске с ограничением нагрузки",
+     "exercises": [
+       {"name": "Бег трусцой", "instruction": "Равномерный темп, дыхание носом", "target_value": 180, "unit": "sec", "is_required": true},
+       {"name": "Махи ногами вперед-назад", "instruction": "По 8 на каждую ногу, амплитуда без рывков", "target_value": 16, "unit": "reps", "is_required": true},
+       {"name": "Приседания с собственным весом", "instruction": "Колени над стопами, темп 2 с вниз – 1 с вверх", "target_value": 15, "unit": "reps", "is_required": true},
+       {"name": "Челночный бег 9 м", "instruction": "Касание линии рукой, интенсивность 70–80 %", "target_value": 2, "unit": "reps", "is_required": true}
+     ]},
+    {"mode": "rehab", "name": "Реабилитационная разминка", "description": "Щадящая разминка при болевых ощущениях",
+     "exercises": [
+       {"name": "Ходьба в среднем темпе", "instruction": "Свободный шаг, без ускорений", "target_value": 300, "unit": "sec", "is_required": true},
+       {"name": "Суставная гимнастика", "instruction": "Вращения в суставах сверху вниз, без боли", "target_value": 120, "unit": "sec", "is_required": true},
+       {"name": "Ягодичный мостик", "instruction": "Подъем таза на выдохе, пауза 1 с вверху", "target_value": 15, "unit": "reps", "is_required": true},
+       {"name": "Подъемы на носки", "instruction": "Медленно, полная амплитуда", "target_value": 20, "unit": "reps", "is_required": true},
+       {"name": "Растяжка", "instruction": "Статическая растяжка основных групп мышц", "target_value": 120, "unit": "sec", "is_required": false}
+     ]}
+  ],
+  "rules": [
+    {"code": "П1", "name": "Медицинский допуск", "operator": "date", "warn_threshold": null, "deny_threshold": null},
+    {"code": "П2", "name": "Признаки заболевания", "operator": ">=", "warn_threshold": null, "deny_threshold": 37.5},
+    {"code": "П3", "name": "Боль", "operator": ">=", "warn_threshold": 3, "deny_threshold": 6},
+    {"code": "П4", "name": "Индекс Хупера", "operator": ">=", "warn_threshold": 15, "deny_threshold": 21},
+    {"code": "П5", "name": "Отклонение ЧСС покоя", "operator": ">=", "warn_threshold": 10, "deny_threshold": null},
+    {"code": "П6", "name": "Соотношение нагрузок ACWR", "operator": ">", "warn_threshold": 1.5, "deny_threshold": null},
+    {"code": "П7", "name": "Выполнение разминки", "operator": "<", "warn_threshold": null, "deny_threshold": 90}
+  ]
+}
