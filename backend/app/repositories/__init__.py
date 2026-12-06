@@ -10,10 +10,14 @@ from app.models import (AdmissionRule, AdmissionSession, Athlete, EventLog, Prot
                         TrainingLoad, User, WarmupProtocol)
 
 
-class UserRepository:
+class BaseRepository:
+    """Базовый репозиторий: хранит сеанс работы с базой данных, общий для всех репозиториев."""
+
     def __init__(self, db: Session):
         self.db = db
 
+
+class UserRepository(BaseRepository):
     def get(self, user_id: int) -> User | None:
         return self.db.get(User, user_id)
 
@@ -27,10 +31,7 @@ class UserRepository:
         return user
 
 
-class AthleteRepository:
-    def __init__(self, db: Session):
-        self.db = db
-
+class AthleteRepository(BaseRepository):
     def get(self, athlete_id: int) -> Athlete | None:
         return self.db.get(Athlete, athlete_id)
 
@@ -54,10 +55,7 @@ class AthleteRepository:
         return athlete
 
 
-class SessionRepository:
-    def __init__(self, db: Session):
-        self.db = db
-
+class SessionRepository(BaseRepository):
     def get(self, session_id: int) -> AdmissionSession | None:
         return self.db.get(AdmissionSession, session_id)
 
@@ -88,10 +86,7 @@ class SessionRepository:
         return session
 
 
-class ProtocolRepository:
-    def __init__(self, db: Session):
-        self.db = db
-
+class ProtocolRepository(BaseRepository):
     def list(self) -> list[WarmupProtocol]:
         order = {"standard": 0, "short": 1, "rehab": 2}
         return sorted(self.db.scalars(select(WarmupProtocol)), key=lambda p: order.get(p.mode, 9))
@@ -108,10 +103,7 @@ class ProtocolRepository:
         return protocol
 
 
-class RuleRepository:
-    def __init__(self, db: Session):
-        self.db = db
-
+class RuleRepository(BaseRepository):
     def all(self) -> list[AdmissionRule]:
         return list(self.db.scalars(select(AdmissionRule).order_by(AdmissionRule.code)))
 
@@ -122,10 +114,7 @@ class RuleRepository:
         return self.db.get(AdmissionRule, code)
 
 
-class LoadRepository:
-    def __init__(self, db: Session):
-        self.db = db
-
+class LoadRepository(BaseRepository):
     def add(self, load: TrainingLoad) -> TrainingLoad:
         self.db.add(load)
         self.db.flush()
@@ -146,10 +135,7 @@ class LoadRepository:
         return total(7), total(28), history_days
 
 
-class EventLogRepository:
-    def __init__(self, db: Session):
-        self.db = db
-
+class EventLogRepository(BaseRepository):
     def write(self, event_type: str, message: str, level: str = "info", user_id: int | None = None) -> None:
         self.db.add(EventLog(event_type=event_type, message=message, level=level, user_id=user_id))
         if level in ("warning", "error"):
